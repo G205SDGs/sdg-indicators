@@ -29,18 +29,18 @@ jobs:
 
     steps:
     - uses: actions/checkout@v1
-    - name: Set up Ruby 2.6
+    - name: Set up Ruby 3.2.11
       uses: ruby/setup-ruby@v1
       with:
-        ruby-version: '2.6'
+        ruby-version: '3.2.11'
     - name: Build the site
       run: |
-        gem install bundler -v 2.4.22
+        gem install bundler
         bundle config path vendor/bundle
         bundle install
         bundle exec jekyll build --config _config.yml,_config_prod.yml
     - name: Deploy to GitHub Pages
-      uses: JamesIves/github-pages-deploy-action@3.6.2
+      uses: JamesIves/github-pages-deploy-action@3.7.1
       with:
         REPOSITORY_NAME: sustainabledevelopment-germany/sustainabledevelopment-germany.github.io
         ACCESS_TOKEN: ${{ secrets.token }}

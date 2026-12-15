@@ -139,17 +139,24 @@ opensdg.chartTypes.base = function(info) {
     };
 
     if (info.graphLimits && Object.keys(info.graphLimits).length > 0) {
+        var axisLimits = limitAxis(
+            info.graphLimits.lowest_maximum,
+            info.graphLimits.highest_maximum,
+            info.graphLimits.lowest_minimum,
+            info.graphLimits.highest_minimum
+        );
         var overrides = {
             options: {
                 scales: {
                     y: {
                         min: info.graphLimits.minimum,
                         max: info.graphLimits.maximum,
+                        afterDataLimits: axisLimits.afterDataLimits,
+                        afterBuildTicks: axisLimits.afterBuildTicks,
                     }
                 }
             }
         }
-        // Add these overrides onto the normal config.
         _.merge(config, overrides);
     }
     else {
