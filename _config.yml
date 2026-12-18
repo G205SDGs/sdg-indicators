@@ -54,15 +54,15 @@ frontpage_goals_grid:
     description: frontpage.instructions
 
 frontpage_cards:
-    - rule_color: grey
-      title: ''
-      include: components/download-all-data.html
-    - rule_color: grey
-      title: ''
-      include: components/joint_action_column.html
-    - rule_color: grey
-      title: ''
-      include: components/agenda_column.html
+  - rule_color: #ccc
+    title: ''
+    include: components/byg_column.html
+  - rule_color: #ccc
+    title: ''
+    include: components/sdg_column.html
+  - rule_color: #ccc
+    title: ''
+    include: components/dns_column.html
 
 analytics:
   ga_prod: ''
@@ -414,10 +414,10 @@ map_layers:
     label: indicator.map
 
 progressive_web_app:
-  enabled: true
+  enabled: false
   name: SDG Indikatoren für Deutschland
   short_name: SDGs Deutschland
-  precaching: true
+  precaching: false
 
 proxy_indicators:
   label: Proxy
