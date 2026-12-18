@@ -1,0 +1,16 @@
+<div class="goal-tiles">
+    <div class="row g-2">
+        {% for goal in page.goals %}
+        <div class="col-4 col-md-2 col-lg-1 goal-tile">
+            <a href="{{ goal.url }}">
+                <img src="{{ goal.icon }}" id="goal-{{ goal.number }}" alt="{{ page.t.general.goal }} {{ goal.number }} - {{ goal.short | escape }}" class="goal-icon-image goal-icon-image-{{ site.goal_image_extension }}"/>
+            </a>
+        </div>
+        {% endfor %}
+        <div class="col-4 col-md-2 col-lg-1 goal-tile">
+            <a href="{{ page.remote_data_prefix }}/zip/{{ site.data.zip.filename }}" role="button">
+                <img src="{{ site.baseurl }}/assets/img/download_all.png" id="download_all_data" alt="page.tfrontpage.download_all" class="goal-icon-image goal-icon-image-png"/>
+            </a>
+        </div>
+    </div>
+</div>
